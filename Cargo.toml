@@ -1,0 +1,73 @@
+[workspace]
+members = [
+    "node",
+    "chain-config", 
+    "evm",
+    "txpool",
+    "engine",
+    "exex-host",
+    "storage-triedb",
+    "primitives"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Monmouth Team"]
+repository = "https://github.com/your-org/monmouth-node"
+
+[workspace.dependencies]
+# Alloy dependencies (compatible with Reth 1.6.0)
+alloy-primitives = "0.8"
+alloy-evm = "0.4"
+alloy-rlp = "0.3"
+alloy-rpc-types = "0.4"
+alloy-consensus = "0.4"
+alloy-genesis = "0.4"
+
+# Reth dependencies - using latest stable release 
+reth = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-node-core = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-node-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-provider = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-db = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-transaction-pool = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-engine-service = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-exex = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
+
+# Note: REVM dependencies are handled by Reth, no need to specify versions explicitly
+
+# gRPC for remote ExEx communication
+tonic = "0.12"
+tonic-build = "0.12"
+prost = "0.13"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+tokio-stream = "0.1"
+futures = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+eyre = "0.6"
+color-eyre = "0.6"
+thiserror = "1.0"
+
+# Tracing
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# TrieDB dependency (used optionally by storage-triedb crate)
+trie-db = "0.29"
+
+# Utility
+once_cell = "1.19"
+parking_lot = "0.12"

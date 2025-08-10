@@ -1,0 +1,33 @@
+[package]
+name = "storage-triedb"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Reth database and provider traits
+reth-db = { workspace = true }
+reth-provider = { workspace = true }
+reth-primitives = { workspace = true }
+
+# TrieDB for stateless storage
+trie-db = { workspace = true, optional = true }
+
+# Alloy types
+alloy-primitives = { workspace = true }
+
+# Error handling
+eyre = { workspace = true }
+thiserror = { workspace = true }
+
+# Tracing
+tracing = { workspace = true }
+
+# Utility
+parking_lot = { workspace = true }
+
+[features]
+default = []
+triedb = ["dep:trie-db"]

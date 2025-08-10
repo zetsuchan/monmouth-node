@@ -1,0 +1,41 @@
+[package]
+name = "txpool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Reth transaction pool
+reth-transaction-pool = { workspace = true }
+reth-primitives = { workspace = true }
+reth-provider = { workspace = true }
+
+# Alloy types
+alloy-primitives = { workspace = true }
+
+# gRPC for ExEx communication
+tonic = { workspace = true }
+prost = { workspace = true }
+
+# Async runtime
+tokio = { workspace = true }
+futures = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+eyre = { workspace = true }
+thiserror = { workspace = true }
+
+# Tracing
+tracing = { workspace = true }
+
+# Utility
+parking_lot = { workspace = true }
+
+[build-dependencies]
+tonic-build = { workspace = true }

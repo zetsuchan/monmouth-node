@@ -1,0 +1,32 @@
+[package]
+name = "node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Reth dependencies
+reth = { workspace = true, features = ["dev"] }
+reth-node-builder = { workspace = true }
+reth-node-core = { workspace = true }
+reth-primitives = { workspace = true }
+
+# Local crates
+chain-config = { path = "../chain-config" }
+evm = { path = "../evm" }
+txpool = { path = "../txpool" }
+engine = { path = "../engine" }
+exex-host = { path = "../exex-host" }
+
+# Async runtime
+tokio = { workspace = true }
+
+# Error handling
+eyre = { workspace = true }
+color-eyre = { workspace = true }
+
+# Tracing
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

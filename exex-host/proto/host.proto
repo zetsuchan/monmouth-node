@@ -1,0 +1,218 @@
+syntax = "proto3";
+
+package monmouth.exex.host;
+
+// Service for streaming blockchain events to remote ExEx modules
+service ExExHostService {
+  // Stream of headers from the blockchain
+  rpc StreamHeaders(StreamHeadersRequest) returns (stream Header);
+  
+  // Stream of full blocks from the blockchain
+  rpc StreamBlocks(StreamBlocksRequest) returns (stream Block);
+  
+  // Stream of transaction receipts
+  rpc StreamReceipts(StreamReceiptsRequest) returns (stream Receipt);
+  
+  // Stream of logs matching specific criteria
+  rpc StreamLogs(StreamLogsRequest) returns (stream Log);
+  
+  // Health check
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Request for header streaming
+message StreamHeadersRequest {
+  // Start from this block number (0 for latest)
+  uint64 start_block = 1;
+  
+  // Filter options
+  HeaderFilter filter = 2;
+}
+
+// Filter for headers
+message HeaderFilter {
+  // Only include headers from this chain ID
+  optional uint64 chain_id = 1;
+  
+  // Minimum block timestamp
+  optional uint64 min_timestamp = 2;
+  
+  // Maximum block timestamp  
+  optional uint64 max_timestamp = 3;
+}
+
+// Request for block streaming
+message StreamBlocksRequest {
+  // Start from this block number (0 for latest)
+  uint64 start_block = 1;
+  
+  // Include transaction bodies
+  bool include_transactions = 2;
+  
+  // Filter options
+  BlockFilter filter = 3;
+}
+
+// Filter for blocks
+message BlockFilter {
+  // Only include blocks with at least this many transactions
+  optional uint32 min_transactions = 1;
+  
+  // Only include blocks from specific addresses (beneficiary)
+  repeated bytes beneficiary_addresses = 2;
+}
+
+// Request for receipt streaming
+message StreamReceiptsRequest {
+  // Start from this block number (0 for latest)
+  uint64 start_block = 1;
+  
+  // Filter options
+  ReceiptFilter filter = 2;
+}
+
+// Filter for receipts
+message ReceiptFilter {
+  // Only include receipts from these addresses
+  repeated bytes contract_addresses = 1;
+  
+  // Only include successful transactions
+  bool success_only = 2;
+}
+
+// Request for log streaming
+message StreamLogsRequest {
+  // Start from this block number (0 for latest) 
+  uint64 start_block = 1;
+  
+  // Filter options
+  LogFilter filter = 2;
+}
+
+// Filter for logs
+message LogFilter {
+  // Contract addresses to filter by
+  repeated bytes addresses = 1;
+  
+  // Topics to filter by
+  repeated bytes topics = 2;
+  
+  // Minimum block number
+  optional uint64 from_block = 3;
+  
+  // Maximum block number
+  optional uint64 to_block = 4;
+}
+
+// Health check request
+message HealthCheckRequest {
+  string service = 1;
+}
+
+// Health check response
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+    SERVICE_UNKNOWN = 3;
+  }
+  
+  ServingStatus status = 1;
+}
+
+// Block header
+message Header {
+  bytes parent_hash = 1;
+  bytes ommers_hash = 2;
+  bytes beneficiary = 3;
+  bytes state_root = 4;
+  bytes transactions_root = 5;
+  bytes receipts_root = 6;
+  bytes withdrawals_root = 7;
+  bytes logs_bloom = 8;
+  bytes difficulty = 9;
+  uint64 number = 10;
+  uint64 gas_limit = 11;
+  uint64 gas_used = 12;
+  uint64 timestamp = 13;
+  bytes mix_hash = 14;
+  uint64 nonce = 15;
+  optional uint64 base_fee_per_gas = 16;
+  optional uint64 blob_gas_used = 17;
+  optional uint64 excess_blob_gas = 18;
+  optional bytes parent_beacon_block_root = 19;
+  optional bytes requests_root = 20;
+  bytes extra_data = 21;
+  bytes hash = 22;
+}
+
+// Full block
+message Block {
+  Header header = 1;
+  repeated Transaction transactions = 2;
+  repeated bytes ommers = 3;
+  repeated Withdrawal withdrawals = 4;
+}
+
+// Transaction
+message Transaction {
+  bytes hash = 1;
+  uint64 nonce = 2;
+  bytes from_address = 3;
+  optional bytes to_address = 4;
+  bytes value = 5;
+  bytes data = 6;
+  uint64 gas_limit = 7;
+  bytes gas_price = 8;
+  bytes signature_v = 9;
+  bytes signature_r = 10;
+  bytes signature_s = 11;
+  optional uint64 chain_id = 12;
+  optional uint64 max_fee_per_gas = 13;
+  optional uint64 max_priority_fee_per_gas = 14;
+  TransactionType tx_type = 15;
+}
+
+// Transaction types
+enum TransactionType {
+  LEGACY = 0;
+  EIP2930 = 1;
+  EIP1559 = 2;
+  EIP4844 = 3;
+}
+
+// Withdrawal
+message Withdrawal {
+  uint64 index = 1;
+  uint64 validator_index = 2;
+  bytes address = 3;
+  uint64 amount = 4;
+}
+
+// Transaction receipt
+message Receipt {
+  bytes transaction_hash = 1;
+  uint64 transaction_index = 2;
+  uint64 block_number = 3;
+  bytes block_hash = 4;
+  uint64 cumulative_gas_used = 5;
+  uint64 gas_used = 6;
+  optional bytes contract_address = 7;
+  repeated Log logs = 8;
+  bytes logs_bloom = 9;
+  uint32 status = 10;
+}
+
+// Event log
+message Log {
+  bytes address = 1;
+  repeated bytes topics = 2;
+  bytes data = 3;
+  uint64 block_number = 4;
+  bytes block_hash = 5;
+  bytes transaction_hash = 6;
+  uint32 transaction_index = 7;
+  uint32 log_index = 8;
+  bool removed = 9;
+}

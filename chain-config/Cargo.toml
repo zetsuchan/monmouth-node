@@ -1,0 +1,28 @@
+[package]
+name = "chain-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Reth chain specification
+reth-chainspec = { workspace = true }
+reth-primitives = { workspace = true }
+
+# Alloy types
+alloy-primitives = { workspace = true }
+alloy-genesis = { workspace = true }
+alloy-consensus = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+eyre = { workspace = true }
+thiserror = { workspace = true }
+
+# Utility
+once_cell = { workspace = true }

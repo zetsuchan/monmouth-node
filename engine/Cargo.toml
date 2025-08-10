@@ -1,0 +1,39 @@
+[package]
+name = "engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Reth engine components
+reth-engine-service = { workspace = true }
+reth-primitives = { workspace = true }
+reth-provider = { workspace = true }
+reth-chainspec = { workspace = true }
+
+# Alloy RPC types
+alloy-rpc-types = { workspace = true }
+alloy-primitives = { workspace = true }
+
+# JSON-RPC
+jsonrpsee = { version = "0.24", features = ["server", "client"] }
+
+# Async runtime
+tokio = { workspace = true }
+futures = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+eyre = { workspace = true }
+thiserror = { workspace = true }
+
+# Tracing
+tracing = { workspace = true }
+
+# Utility
+parking_lot = { workspace = true }

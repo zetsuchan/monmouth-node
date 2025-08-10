@@ -1,0 +1,25 @@
+[package]
+name = "evm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Reth EVM components
+reth-evm = { workspace = true }
+reth-primitives = { workspace = true }
+reth-chainspec = { workspace = true }
+
+# Alloy EVM
+alloy-evm = { workspace = true }
+
+# Note: REVM is provided by reth-evm
+
+# Local crates
+chain-config = { path = "../chain-config" }
+
+# Error handling
+eyre = { workspace = true }
+thiserror = { workspace = true }

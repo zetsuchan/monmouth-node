@@ -1,0 +1,185 @@
+syntax = "proto3";
+
+package monmouth.exex;
+
+// Service for communicating with remote ExEx modules
+service ExExService {
+  // Classify a transaction for routing decisions
+  rpc ClassifyTransaction(ClassifyTransactionRequest) returns (ClassifyTransactionResponse);
+  
+  // Get contextual information for intent processing
+  rpc GetContextualInfo(GetContextualInfoRequest) returns (GetContextualInfoResponse);
+  
+  // Prepare execution plan for hybrid transactions
+  rpc PrepareExecutionPlan(PrepareExecutionPlanRequest) returns (PrepareExecutionPlanResponse);
+}
+
+// Transaction classification request
+message ClassifyTransactionRequest {
+  // Transaction data
+  bytes transaction_data = 1;
+  
+  // Transaction hash
+  bytes transaction_hash = 2;
+  
+  // Sender address
+  bytes from_address = 3;
+  
+  // Recipient address (if any)
+  optional bytes to_address = 4;
+  
+  // Transaction value
+  bytes value = 5;
+  
+  // Gas limit
+  uint64 gas_limit = 6;
+  
+  // Gas price
+  bytes gas_price = 7;
+  
+  // Transaction calldata
+  bytes data = 8;
+}
+
+// Transaction classification response
+message ClassifyTransactionResponse {
+  // Classification result
+  TransactionClass classification = 1;
+  
+  // Confidence score (0.0 - 1.0)
+  double confidence = 2;
+  
+  // Additional metadata
+  map<string, string> metadata = 3;
+  
+  // Suggested execution path
+  ExecutionPath execution_path = 4;
+}
+
+// Transaction classification types
+enum TransactionClass {
+  UNKNOWN = 0;
+  STANDARD_EVM = 1;
+  AGENT_INTENT = 2;
+  SVM_COMPUTATION = 3;
+  HYBRID_EXECUTION = 4;
+  RAG_QUERY = 5;
+}
+
+// Execution path suggestions
+enum ExecutionPath {
+  EVM_ONLY = 0;
+  SVM_ONLY = 1;
+  HYBRID_EVM_SVM = 2;
+  RAG_ENHANCED = 3;
+  DEFERRED_EXECUTION = 4;
+}
+
+// Request for contextual information
+message GetContextualInfoRequest {
+  // Transaction or intent identifier
+  bytes identifier = 1;
+  
+  // Type of context needed
+  ContextType context_type = 2;
+  
+  // Additional parameters
+  map<string, string> parameters = 3;
+}
+
+// Context type enumeration
+enum ContextType {
+  GENERAL = 0;
+  AGENT_HISTORY = 1;
+  MARKET_DATA = 2;
+  CODE_ANALYSIS = 3;
+  INTENT_SIMILAR = 4;
+}
+
+// Contextual information response
+message GetContextualInfoResponse {
+  // Context data (JSON or structured)
+  string context_data = 1;
+  
+  // Relevance score
+  double relevance = 2;
+  
+  // Timestamp of context
+  int64 timestamp = 3;
+  
+  // Source of context
+  string source = 4;
+}
+
+// Request to prepare execution plan
+message PrepareExecutionPlanRequest {
+  // Transaction to prepare
+  bytes transaction_data = 1;
+  
+  // Classification result
+  TransactionClass classification = 2;
+  
+  // Context information
+  string context = 3;
+  
+  // Execution constraints
+  ExecutionConstraints constraints = 4;
+}
+
+// Execution constraints
+message ExecutionConstraints {
+  // Maximum gas allowed
+  uint64 max_gas = 1;
+  
+  // Time limit in milliseconds
+  uint64 time_limit_ms = 2;
+  
+  // Memory limit
+  uint64 memory_limit = 3;
+  
+  // Allow SVM execution
+  bool allow_svm = 4;
+  
+  // Require deterministic execution
+  bool require_deterministic = 5;
+}
+
+// Execution plan response
+message PrepareExecutionPlanResponse {
+  // Execution steps
+  repeated ExecutionStep steps = 1;
+  
+  // Estimated gas cost
+  uint64 estimated_gas = 2;
+  
+  // Expected execution time
+  uint64 estimated_time_ms = 3;
+  
+  // Success probability
+  double success_probability = 4;
+}
+
+// Individual execution step
+message ExecutionStep {
+  // Step type
+  StepType step_type = 1;
+  
+  // Step description
+  string description = 2;
+  
+  // Parameters for this step
+  map<string, string> parameters = 3;
+  
+  // Estimated cost
+  uint64 estimated_cost = 4;
+}
+
+// Step type enumeration  
+enum StepType {
+  EVM_CALL = 0;
+  SVM_EXECUTION = 1;
+  RAG_LOOKUP = 2;
+  INTENT_PARSING = 3;
+  STATE_UPDATE = 4;
+  VERIFICATION = 5;
+}
